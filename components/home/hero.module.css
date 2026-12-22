@@ -36,7 +36,7 @@
 
 .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; }
 .icon[data-dark="true"] { color: #121212; }
-.star { width: 21px; height: 21px; }
+.icon[data-dark="true"] svg { width: 21px; height: 21px; }
 
 @media (min-width: 1081px) { .title { font-size: min(6.5vw, 94px); } }
 @media (max-width: 1080px) {

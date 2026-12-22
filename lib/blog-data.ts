@@ -342,8 +342,8 @@ export const BLOG_POSTS: BlogPost[] = [
       title: "Ordini di grandezza",
       intro: "Per un'applicazione gestionale su misura, senza licenze per utente (sviluppo IVA esclusa):",
       rows: [
-        { label: "Modulo singolo (es. ordini o rapportini)", range: "3.500 – 6.000 €", note: "3-5 settimane" },
-        { label: "Gestionale con 3-4 moduli", range: "6.000 – 12.000 €", note: "Rilascio progressivo" },
+        { label: "Modulo singolo (es. ordini o rapportini)", range: "1.750 – 3.000 €", note: "3-5 settimane" },
+        { label: "Gestionale con 3-4 moduli", range: "3.000 – 6.000 €", note: "Rilascio progressivo" },
         { label: "Hosting e database", range: "20 – 80 € / mese", note: "Pagato direttamente al provider" },
         { label: "Licenze per utente", range: "0 €", note: "Aggiungere utenti non aumenta il costo" },
       ],
@@ -777,19 +777,19 @@ export const BLOG_POSTS: BlogPost[] = [
         "Sono le fasce con cui lavoro io, IVA esclusa, per progetti a prezzo fisso concordato prima di iniziare. Servono come riferimento per leggere anche preventivi altrui.",
       steps: [
         {
-          title: "Sito vetrina per PMI e professionisti — 1.200 € / 2.500 €",
+          title: "Sito vetrina per PMI e professionisti — 600 € / 1.250 €",
           description:
             "Design su misura, cinque o dieci pagine, ottimizzazione per le ricerche locali, modulo contatti, conformità GDPR, caricamento sotto il secondo. Consegna in due-quattro settimane.",
           bullets: ["Studi professionali, officine, PMI", "Contenuti modificabili da te", "Punteggi PageSpeed sopra 95"],
         },
         {
-          title: "E-commerce — 2.500 € / 5.500 €",
+          title: "E-commerce — 1.250 € / 2.750 €",
           description:
             "Catalogo, carrello, pagamenti, spedizioni, pagine legali e gestione ordini. La variabile principale è il numero di prodotti e se le schede vanno scritte da zero. Consegna in quattro-sei settimane.",
           bullets: ["Negozi retail e produttori", "Nessun canone obbligatorio", "Ritiro in negozio incluso"],
         },
         {
-          title: "Web app, gestionali e portali B2B — 3.500 € / 8.000 € e oltre",
+          title: "Web app, gestionali e portali B2B — 1.750 € / 4.000 € e oltre",
           description:
             "Applicazioni con database, utenti e permessi, integrazioni con software esistenti. Si rilasciano a moduli, non tutto insieme. La stima dipende dal numero di processi da coprire.",
           bullets: ["Logistica, distribuzione, servizi", "Nessuna licenza per utente", "Rilascio progressivo"],
