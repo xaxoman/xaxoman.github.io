@@ -1,0 +1,17 @@
+.page { padding-block: clamp(48px, 7vw, 104px) clamp(68px, 8vw, 124px); }
+.intro { margin-bottom: clamp(36px, 4.4vw, 64px); }
+.columns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.side { display: grid; gap: 24px; }
+.side h2 { margin-bottom: 18px; font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -.028em; }
+
+.next, .direct { padding: clamp(24px, 2.4vw, 34px); }
+.next ol { display: grid; gap: 18px; }
+.next li { display: flex; gap: 14px; color: #dcdcdf; }
+.next li span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--panel-2); color: #fff; font-size: 14px; font-weight: 500; }
+.direct { border-radius: 26px; background: var(--surface); }
+.direct li { display: flex; align-items: center; gap: 13px; padding: 10px 0; }
+.direct li svg { flex: none; color: var(--muted); }
+.direct li:last-child { color: var(--muted); }
+.direct :is(a, button) { padding: 3px 0; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+@media (max-width: 1080px) { .columns { grid-template-columns: minmax(0, 1fr); } }

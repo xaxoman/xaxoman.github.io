@@ -1,115 +1,107 @@
 "use client"
-import Link from "next/link"
-import { Github, Linkedin, Mail } from "lucide-react"
-import { t } from "@/contexts/language-context"
 
-const PAGES = [
-  { key: "nav.home", href: "/" },
-  { key: "nav.services", href: "/services" },
-  { key: "nav.work", href: "/work" },
-  { key: "nav.blog", href: "/blog" },
-  { key: "nav.about", href: "/about" },
-  { key: "nav.contact", href: "/contact" },
-]
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { ArrowRight } from "lucide-react"
+import { t } from "@/contexts/language-context"
+import { SERVICES } from "@/lib/services"
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/links"
+import styles from "./footer.module.css"
+
+const external = { target: "_blank", rel: "noopener" }
 
 export default function Footer() {
+  const briefHref = usePathname() === "/" ? "/#brief" : "/contact"
+
   return (
-    <footer style={{ borderTop: "1px solid var(--line)" }}>
-      <div
-        style={{
-          maxWidth: 1120,
-          margin: "0 auto",
-          padding: "64px 24px 40px",
-          display: "grid",
-          gridTemplateColumns: "1.5fr 1fr 1fr",
-          gap: 40,
-        }}
-        className="!grid-cols-1 md:!grid-cols-3"
-      >
-        <div>
-          <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.06em", marginBottom: 14 }}>DENNIS XHAFAJ</div>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", margin: 0, maxWidth: 300 }}>
-              {t("footer.tagline")}
-            </p>
-        </div>
+    <footer className={`wrap panel ${styles.footer}`}>
+      <div className={styles.questions}>
+        <h2 className="h2">{t("footer.title")}</h2>
+        <ul>
+          <li>
+            <small>{t("footer.read")}</small>
+            <Link href="/blog">{t("footer.read.link")}</Link>
+          </li>
+          <li>
+            <small>{t("footer.write")}</small>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </li>
+          <li>
+            <small>{t("footer.start")}</small>
+            <Link href={briefHref}>{t("nav.cta")}</Link>
+          </li>
+        </ul>
+      </div>
 
-        <div>
-          <div
-            style={{
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "var(--dim)",
-              fontWeight: 500,
-              marginBottom: 18,
-            }}
-          >
-            {t("footer.pages")}
-          </div>
-          <div style={{ display: "grid", gap: 11, justifyItems: "start", fontSize: 15 }}>
-            {PAGES.map((p) => (
-              <Link key={p.href} href={p.href} style={{ color: "var(--muted)", fontSize: 15 }}>
-                {t(p.key)}
-              </Link>
-            ))}
-          </div>
-        </div>
+      <Link href="/" className={styles.logo}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/favicon.svg" alt="" width={34} height={34} />
+        Dennis Xhafaj
+      </Link>
 
+      <div className={styles.columns}>
         <div>
-          <div
-            style={{
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "var(--dim)",
-              fontWeight: 500,
-              marginBottom: 18,
-            }}
-          >
-            {t("footer.elsewhere")}
-          </div>
-          <div style={{ display: "grid", gap: 13, justifyItems: "start", fontSize: 15 }}>
-            <a
-              href="https://github.com/xaxoman"
-              target="_blank"
-              rel="noopener"
-              style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--muted)" }}
-            >
-              <Github size={15} /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/dennis-xhafaj-b48a2528a"
-              target="_blank"
-              rel="noopener"
-              style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--muted)" }}
-            >
-              <Linkedin size={15} /> LinkedIn
-            </a>
-            <a
-              href="mailto:xhafaj.dennis@protonmail.com"
-              style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--muted)" }}
-            >
-              <Mail size={15} /> Email
-            </a>
-          </div>
+          <h3>
+            <Link href="/services">
+              {t("nav.services")} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </h3>
+          {SERVICES.map((s) => (
+            <Link key={s.id} href={`/services#${s.anchor}`}>
+              {t(`service.${s.id}.title`)}
+            </Link>
+          ))}
+        </div>
+        <div>
+          <h3>
+            <Link href="/work">
+              {t("nav.work")} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </h3>
+          <Link href="/work">{t("footer.allWork")}</Link>
+          <a href="https://www.emersontelefonia.com" {...external}>
+            {t("project.emerson.title")}
+          </a>
+          <a href={`${GITHUB}/iTrack-open-source-workout-app`} {...external}>
+            {t("project.itrack.title")}
+          </a>
+          <a href={GITHUB} {...external}>
+            {t("project.addictionTracker.title")}
+          </a>
+        </div>
+        <div>
+          <h3>
+            <Link href="/blog">
+              {t("nav.guides")} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </h3>
+          <Link href="/blog/quanto-costa-un-sito-web">{t("footer.guide.price")}</Link>
+          <Link href="/blog/freelance-o-agenzia-web">{t("footer.guide.freelance")}</Link>
+          <Link href="/blog/seo-locale-google-maps-crema">{t("footer.guide.seo")}</Link>
+          <Link href="/blog/portale-ordini-b2b">{t("footer.guide.b2b")}</Link>
+        </div>
+        <div>
+          <h3>
+            <Link href="/contact">
+              {t("footer.contact")} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </h3>
+          <Link href="/contact">{t("nav.cta")}</Link>
+          <a href={GITHUB} {...external}>
+            GitHub
+          </a>
+          <a href={LINKEDIN} {...external}>
+            LinkedIn
+          </a>
+          <Link href="/about">{t("nav.about")}</Link>
         </div>
       </div>
-      <div
-        style={{
-          maxWidth: 1120,
-          margin: "0 auto",
-          padding: "24px 24px 40px",
-          borderTop: "1px solid var(--line)",
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 20,
-          flexWrap: "wrap",
-          fontSize: 13,
-          color: "var(--dim)",
-        }}
-      >
-          <span>{t("footer.copyright").replace("{year}", new Date().getFullYear().toString())}</span>
-          <span>{t("footer.location")}</span>
+
+      <div className={styles.base}>
+        <span suppressHydrationWarning>{t("footer.copyright").replace("{year}", String(new Date().getFullYear()))}</span>
+        <button type="button" onClick={() => window.scrollTo({ top: 0 })}>
+          {t("footer.top")}
+        </button>
       </div>
     </footer>
   )

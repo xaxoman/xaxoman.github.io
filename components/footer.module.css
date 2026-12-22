@@ -1,0 +1,23 @@
+.footer { padding: clamp(44px, 5.4vw, 80px) clamp(20px, 4.4vw, 64px) 30px; margin-bottom: clamp(16px, 2vw, 32px); background: var(--panel); }
+
+.questions { text-align: center; }
+.questions ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(28px, 5vw, 72px); margin-top: 34px; }
+.questions small { display: block; margin-bottom: 5px; color: var(--dim); font-size: 15px; }
+.questions a { font-size: clamp(17px, 1.7vw, 24px); font-weight: 600; letter-spacing: -.025em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.questions a:hover { text-decoration-color: #77777c; }
+
+.logo { display: flex; align-items: center; gap: 10px; border-top: 1px solid #38383c; margin-top: clamp(40px, 4.6vw, 66px); padding-top: 32px; font-size: 19px; font-weight: 600; letter-spacing: -.035em; }
+.logo img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px #444; }
+
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; margin: 44px 0 52px; }
+.columns h3 { border-bottom: 1px solid #4a4a50; padding-bottom: 12px; margin-bottom: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.columns h3 a { display: flex; align-items: center; gap: 9px; }
+.columns h3 svg { transition: transform .25s; }
+.columns h3 a:hover svg { transform: translateX(4px); }
+.columns div > a { display: block; padding: 8px 0; color: var(--muted); line-height: 1.35; transition: color .2s; }
+.columns div > a:hover { color: #fff; }
+
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #38383c; padding-top: 20px; color: var(--dim); font-size: 15px; }
+.base button:hover { color: #fff; }
+
+@media (max-width: 1080px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

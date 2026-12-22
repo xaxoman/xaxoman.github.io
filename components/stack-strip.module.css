@@ -1,0 +1,7 @@
+.strip { padding-top: 44px; text-align: center; }
+.strip p { color: var(--muted); }
+.window { margin-top: 26px; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); }
+.window ul { display: flex; width: max-content; animation: slide 46s linear infinite; }
+.window:hover ul { animation-play-state: paused; }
+.window li { display: flex; align-items: center; gap: 11px; padding-right: 58px; font-size: 21px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+@keyframes slide { to { transform: translateX(-50%); } }

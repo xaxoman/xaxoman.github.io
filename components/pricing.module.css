@@ -1,0 +1,32 @@
+/* The figure first, then the time, then what is included */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.plans article { display: flex; flex-direction: column; padding: 24px; border-radius: 22px; background: var(--surface); }
+.plans h3, .extra h3 { font-size: 21px; line-height: 1.22; font-weight: 600; letter-spacing: -.028em; }
+.cost { margin-top: 20px; font-size: clamp(27px, 2.35vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.time { margin-top: 7px; padding-bottom: 18px; border-bottom: 1px solid var(--quiet); color: var(--muted); }
+.who { min-height: 4.5em; margin: 18px 0 20px; color: var(--muted); }
+.plans ul { display: grid; gap: 11px; margin-bottom: 26px; }
+.plans li { display: flex; align-items: flex-start; gap: 11px; line-height: 1.36; }
+.plans li svg { margin-top: 1px; }
+.ask { width: 100%; margin-top: auto; padding-inline: 12px; }
+
+.extra { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); align-items: center; gap: 22px clamp(28px, 4vw, 64px); margin-top: 24px; padding: clamp(22px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: 22px; }
+.extra p { margin-top: 6px; color: var(--muted); }
+.extra dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.extra dt { color: var(--muted); font-size: 16px; }
+.extra dd { margin-top: 3px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.agency { margin-top: 26px; text-align: center; color: var(--muted); }
+.agency a { display: inline-block; padding: 10px 4px; color: var(--fg); font-weight: 500; }
+
+@media (min-width: 1081px) and (max-width: 1330px) { .time { min-height: calc(3em + 18px); } }
+@media (max-width: 1080px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who { min-height: 0; }
+  .extra { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .extra dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .extra dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .extra dd { flex: none; margin: 0; font-size: 16px; white-space: nowrap; }
+}

@@ -1,0 +1,2 @@
+.band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; padding: clamp(28px, 4.4vw, 60px); }
+.band p { flex: 1 1 340px; max-width: 20em; font-size: clamp(25px, 2.9vw, 42px); line-height: 1.14; font-weight: 600; letter-spacing: -.038em; text-wrap: balance; }

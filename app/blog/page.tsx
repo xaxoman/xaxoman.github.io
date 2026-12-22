@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
-import type React from "react"
 import Link from "next/link"
-import { ArrowRight, Clock } from "lucide-react"
+import Image from "next/image"
+import { ArrowRight } from "lucide-react"
 import { BLOG_POSTS } from "@/lib/blog-data"
 import JsonLd from "@/components/json-ld"
-import BlogCover from "@/components/blog-cover"
+import Title from "@/components/title"
+import styles from "./blog.module.css"
 
 const BASE = "https://albaniancoder.vercel.app"
 
@@ -22,15 +23,6 @@ export const metadata: Metadata = {
   },
 }
 
-const eyebrow: React.CSSProperties = {
-  fontSize: 12,
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
-  color: "var(--dim)",
-  fontWeight: 500,
-  marginBottom: 18,
-}
-
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })
 }
@@ -46,95 +38,41 @@ export default function BlogIndexPage() {
   }
 
   return (
-    <main style={{ maxWidth: 1120, margin: "0 auto", padding: "88px 24px 104px" }}>
+    <div className="wrap" lang="it">
       <JsonLd data={breadcrumb} />
 
-      <div style={{ maxWidth: 760, marginBottom: 64 }}>
-        <div style={eyebrow}>GUIDE E APPROFONDIMENTI</div>
-        <h1
-          style={{
-            fontSize: "clamp(36px, 5.5vw, 52px)",
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-            fontWeight: 700,
-            margin: "0 0 24px",
-          }}
-        >
-          Quello che di solito spiego al telefono, scritto una volta sola.
-        </h1>
-        <p style={{ fontSize: 18, lineHeight: 1.7, color: "var(--muted)", margin: 0 }}>
+      <div className={styles.intro}>
+        <p className="eyebrow">Guide e approfondimenti</p>
+        <Title as="h1" text="Quello che di solito spiego al telefono," dim="scritto una volta sola." />
+        <p className="lead">
           Guide su siti web, e-commerce, gestionali e posizionamento, pensate per chi deve decidere e non fa questo di
           mestiere. Niente gergo, prezzi indicati dove servono.
         </p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }} className="!grid-cols-1 md:!grid-cols-2">
-        {BLOG_POSTS.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            data-lift="1"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              border: "1px solid var(--line2)",
-              borderRadius: 14,
-              background: "var(--card)",
-              boxShadow: "var(--shadow)",
-              padding: 28,
-              textDecoration: "none",
-              color: "var(--fg)",
-            }}
-          >
-            <div style={{ marginBottom: 20 }}>
-              <BlogCover category={post.category} slug={post.slug} />
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, fontSize: 12 }}>
-              <span
-                style={{
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                  color: "var(--tag-b-fg)",
-                  background: "var(--tag-b-bg)",
-                  borderRadius: 9999,
-                  padding: "5px 12px",
-                }}
-              >
-                {post.category}
+      <ul className={styles.posts}>
+        {BLOG_POSTS.map((post, i) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}`}>
+              <span className={styles.photo}>
+                <Image src={`/guides/${post.slug}.webp`} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" priority={i < 2} />
               </span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--dim)" }}>
-                <Clock size={13} /> {post.readTime}
+              <span className={styles.meta}>
+                <span>{post.category}</span>
+                <span>{post.readTime}</span>
               </span>
-            </div>
-
-            <h2 style={{ fontSize: 21, lineHeight: 1.25, fontWeight: 700, letterSpacing: "-0.015em", margin: "0 0 12px" }}>
-              {post.title}
-            </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: "var(--muted)", margin: 0, flex: 1 }}>{post.excerpt}</p>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 12,
-                marginTop: 24,
-                paddingTop: 20,
-                borderTop: "1px solid var(--line)",
-                fontSize: 13,
-                color: "var(--dim)",
-              }}
-            >
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--fg)", fontWeight: 500 }}>
-                Leggi <ArrowRight size={15} />
+              <h2 className="h3">{post.title}</h2>
+              <p>{post.excerpt}</p>
+              <span className={styles.foot}>
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <span>
+                  Leggi <ArrowRight size={16} aria-hidden="true" />
+                </span>
               </span>
-            </div>
-          </Link>
+            </Link>
+          </li>
         ))}
-      </div>
-    </main>
+      </ul>
+    </div>
   )
 }
