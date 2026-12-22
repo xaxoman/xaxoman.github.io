@@ -56,4 +56,4 @@
   .stage { display: none; }
   .more .inlineScene { height: 470px; margin-bottom: 30px; border-radius: 22px; }
 }
-@media (max-width: 560px) { .list button { gap: 12px; } .from { font-size: 15px; } }
+@media (max-width: 560px) { .list button { gap: 9px; font-size: 20px; } .from { font-size: 14px; } }

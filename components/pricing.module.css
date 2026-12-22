@@ -2,7 +2,8 @@
 .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .plans article { display: flex; flex-direction: column; padding: 24px; border-radius: 22px; background: var(--surface); }
 .plans h3, .extra h3 { font-size: 21px; line-height: 1.22; font-weight: 600; letter-spacing: -.028em; }
-.cost { margin-top: 20px; font-size: clamp(27px, 2.35vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.cost { margin-top: 20px; font-size: clamp(26px, 2.15vw, 31px); line-height: 1.1; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.cost small { color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
 .time { margin-top: 7px; padding-bottom: 18px; border-bottom: 1px solid var(--quiet); color: var(--muted); }
 .who { min-height: 4.5em; margin: 18px 0 20px; color: var(--muted); }
 .plans ul { display: grid; gap: 11px; margin-bottom: 26px; }
@@ -18,10 +19,12 @@
 .agency { margin-top: 26px; text-align: center; color: var(--muted); }
 .agency a { display: inline-block; padding: 10px 4px; color: var(--fg); font-weight: 500; }
 
-@media (min-width: 1081px) and (max-width: 1330px) { .time { min-height: calc(3em + 18px); } }
-@media (max-width: 1080px) {
+@media (min-width: 1241px) and (max-width: 1330px) { .time { min-height: calc(3em + 18px); } }
+@media (max-width: 1240px) {
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .who { min-height: 0; }
+}
+@media (max-width: 1080px) {
   .extra { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
