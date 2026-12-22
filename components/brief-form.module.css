@@ -1,0 +1,7 @@
+.box { padding: clamp(20px, 3.4vw, 48px); border-radius: 26px; background: var(--surface); text-align: left; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+.wide { grid-column: 1 / -1; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; color: var(--muted); }
+.error { color: var(--error); font-weight: 500; }
+.sent p { max-width: 36em; margin: 10px 0 24px; color: var(--muted); }
+@media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); } }

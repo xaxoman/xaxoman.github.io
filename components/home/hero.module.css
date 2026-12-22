@@ -1,0 +1,55 @@
+.section { padding-top: 4px; }
+.hero { display: grid; place-items: center; min-height: clamp(640px, 51vw, 740px); padding: 64px 20px; text-align: center; }
+
+/* The text sits above the cards but lets the pointer through to them */
+.core { position: relative; z-index: 1; width: 100%; pointer-events: none; }
+.core a { pointer-events: auto; }
+
+.author { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; color: var(--muted); font-size: 15px; text-align: left; }
+.author img { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.author strong { font-weight: 500; color: #fff; }
+
+.title { font-size: clamp(38px, 10.6vw, 58px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; }
+.words { display: grid; }
+.words span { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(.28em); color: var(--quiet); transition: opacity .45s, transform .6s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+.words span[data-on="true"] { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
+.promise { max-width: 29em; margin: 22px auto 32px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* Four tilted cards in the corners: the four services */
+.cards { --mx: 0; --my: 0; }
+.cards a {
+  --x: calc(var(--mx) * var(--dx) * 1px); --y: calc(var(--my) * var(--dy) * 1px);
+  position: absolute; display: block; width: clamp(204px, 20.5vw, 300px); min-height: clamp(196px, 16.5vw, 232px);
+  padding: 22px 24px; border-radius: 18px; background: var(--panel-2); text-align: left;
+  transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), background-color .4s, box-shadow .4s;
+}
+.cards h2 { margin: 16px 0 8px; font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -.028em; }
+.cards p { color: var(--dim); font-size: 16px; line-height: 1.42; }
+.cards li:nth-child(1) a { --tilt: 8deg; --dx: 18; --dy: 14; top: 8px; left: 16px; }
+.cards li:nth-child(2) a { --tilt: -8deg; --dx: -18; --dy: 14; top: 8px; right: 16px; }
+.cards li:nth-child(3) a { --tilt: 8deg; --dx: 18; --dy: -14; bottom: -16px; left: 18px; }
+.cards li:nth-child(4) a { --tilt: -8deg; --dx: -18; --dy: -14; bottom: -16px; right: 18px; }
+.cards a[data-on="true"] { background: #303034; box-shadow: 0 0 0 1px #55555b, 0 26px 50px -20px #000; }
+.cards li a:hover, .cards li a:focus-visible { --tilt: 0deg; z-index: 2; background: #38383d; box-shadow: 0 0 0 1px #66666c, 0 26px 50px -20px #000; }
+
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; }
+.icon[data-dark="true"] { color: #121212; }
+.star { width: 21px; height: 21px; }
+
+@media (min-width: 1081px) { .title { font-size: min(6.5vw, 94px); } }
+@media (max-width: 1080px) {
+  .hero { display: block; min-height: 0; padding: clamp(40px, 8vw, 72px) 16px 0; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: clamp(40px, 7vw, 64px) -4px -14px; }
+  .cards li:nth-child(n) a { position: static; width: auto; height: 100%; min-height: 0; padding: 18px 18px 24px; }
+  .cards li:nth-child(1) a, .cards li:nth-child(4) a { --tilt: -3deg; }
+  .cards li:nth-child(2) a, .cards li:nth-child(3) a { --tilt: 3deg; }
+}
+@media (max-width: 560px) {
+  .promise { margin-top: 14px; }
+  .actions > * { width: 100%; }
+  .cards { gap: 12px; }
+  .cards h2 { margin: 12px 0 6px; font-size: 18px; }
+  .cards p { font-size: 15px; }
+}

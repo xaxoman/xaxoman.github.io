@@ -1,0 +1,8 @@
+.list { max-width: 920px; margin-inline: auto; }
+.list details { border-top: 1px solid var(--line); }
+.list details:last-child { border-bottom: 1px solid var(--line); }
+.list summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; list-style: none; cursor: pointer; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; letter-spacing: -.025em; }
+.list summary::-webkit-details-marker { display: none; }
+.list summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; transition: transform .3s; }
+.list details[open] summary::after { transform: rotate(45deg); }
+.list p { padding: 0 40px 26px 0; color: var(--muted); }

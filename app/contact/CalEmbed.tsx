@@ -12,10 +12,10 @@ export default function CalEmbed() {
 
   return (
     <button
+      type="button"
       data-cal-namespace="client-meeting"
       data-cal-link="denisxhafaj/client-meeting"
       data-cal-config='{"layout":"month_view"}'
-      style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--fg)", font: "inherit" }}
     >
       {t("contact.schedule")}
     </button>

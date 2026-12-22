@@ -1,0 +1,14 @@
+.about { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
+/* Beside a long text the portrait starts at the top and follows the reader */
+.about[data-long="true"] { align-items: start; }
+.portrait { position: relative; overflow: hidden; border-radius: 26px; aspect-ratio: 4 / 4.7; background: var(--surface); }
+.portrait img { object-fit: cover; }
+.text h1, .text h2 { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.08; letter-spacing: -.042em; font-weight: 600; }
+.text > p:not(:first-child) { max-width: 36em; margin-top: 22px; color: var(--muted); font-size: 18px; }
+.text dl { margin-top: 36px; }
+.text dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.text dt { color: var(--muted); }
+
+@media (min-width: 821px) { .about[data-long="true"] .portrait { position: sticky; top: 100px; } }
+@media (max-width: 820px) { .about { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .text dl > div { grid-template-columns: 7em 1fr; } }

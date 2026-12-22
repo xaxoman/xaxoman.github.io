@@ -1,0 +1,5 @@
+.rule { border: 0; border-top: 1px solid var(--line); }
+.rules { margin-top: clamp(64px, 7vw, 110px); }
+.brief { padding-top: clamp(56px, 7vw, 110px); }
+.form { max-width: 980px; margin: clamp(36px, 4vw, 60px) auto 0; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin-top: 26px; color: var(--muted); }

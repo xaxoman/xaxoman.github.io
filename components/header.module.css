@@ -1,0 +1,36 @@
+.header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.bar { height: 80px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+
+.logo { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: 19px; font-weight: 600; letter-spacing: -.035em; white-space: nowrap; }
+.logo img { width: 34px; height: 34px; border-radius: 50%; }
+:root[data-theme="dark"] .logo img { box-shadow: 0 0 0 1px #444; }
+
+.nav { display: flex; gap: clamp(16px, 2vw, 30px); }
+.nav a:not(.menuCta) { position: relative; padding: 12px 0; font-size: 15px; font-weight: 500; }
+.nav a:not(.menuCta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav a:hover::after, .nav a[aria-current]::after { transform: none; }
+.new { position: absolute; top: -3px; right: -14px; padding: 3px 7px; border-radius: 99px; background: var(--fg); color: var(--bg); font-size: 10px; line-height: 1; font-weight: 600; }
+.menuCta { display: none; }
+
+.tools { justify-self: end; display: flex; align-items: center; gap: 6px; }
+.tool { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 99px; font-size: 15px; font-weight: 500; }
+.tool:hover { background: var(--surface); }
+.burger { display: none; }
+.cta { margin-left: 8px; white-space: nowrap; }
+
+@media (max-width: 1080px) {
+  .bar { grid-template-columns: 1fr auto; height: 68px; }
+  .burger { display: grid; }
+  .nav { display: none; }
+  .nav[data-open="true"] {
+    display: grid; gap: 0; position: absolute; top: 68px; left: 0; right: 0; padding: 8px 16px 28px;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 30px 40px -30px rgba(0,0,0,.35);
+  }
+  .nav a:not(.menuCta) { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+  .nav a:not(.menuCta)::after { display: none; }
+  .new { position: static; margin-left: 10px; padding: 5px 10px; font-size: 13px; letter-spacing: 0; vertical-align: 4px; }
+}
+@media (max-width: 560px) {
+  .cta { display: none; }
+  .menuCta { display: inline-flex; margin-top: 22px; }
+}
