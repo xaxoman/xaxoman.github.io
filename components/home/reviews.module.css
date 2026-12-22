@@ -1,0 +1,22 @@
+.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.reviews figure { display: flex; flex-direction: column; height: 100%; padding: 0 18px 22px; border-radius: 22px; background: var(--surface); }
+
+/* The client's own site, rising from the bottom of a frame in the client's colour */
+.picture { overflow: hidden; padding: 34px 30px 0; border-radius: 0 0 18px 18px; }
+.picture img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: 50% 0; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 44px -8px rgba(0,0,0,.5); transition: transform .7s cubic-bezier(.2,.7,.2,1); transform: translateY(10px); }
+.reviews li:hover .picture img { transform: none; }
+
+.reviews blockquote { flex: 1; padding: 28px 8px 34px; }
+.reviews blockquote p { font-size: clamp(26px, 2.3vw, 34px); line-height: 1.16; font-weight: 600; letter-spacing: -.038em; text-wrap: balance; }
+.reviews blockquote p::before { content: "«"; }
+.reviews blockquote p::after { content: "»"; }
+:lang(en) .reviews blockquote p::before { content: "“"; }
+:lang(en) .reviews blockquote p::after { content: "”"; }
+
+.reviews figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 66px; padding: 16px 8px 0; border-top: 1px solid var(--line2); color: var(--muted); font-size: 16px; line-height: 1.4; }
+.reviews strong { display: block; color: var(--fg); font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.reviews figcaption a { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; color: var(--fg); transition: background-color .25s, color .25s; }
+.reviews figcaption a:hover { background: var(--fg); color: var(--bg); }
+
+@media (max-width: 1080px) { .reviews { gap: 16px; } .picture { padding: 24px 18px 0; } }
+@media (max-width: 820px) { .reviews { grid-template-columns: minmax(0, 1fr); gap: 20px; } .picture { padding: 34px 30px 0; } }

@@ -13,6 +13,7 @@ import Automation from "@/components/home/automation"
 import Faq from "@/components/home/faq"
 import Guides from "@/components/home/guides"
 import Hero from "@/components/home/hero"
+import Reviews from "@/components/home/reviews"
 import ServicesScroll, { type ServicesHandle } from "@/components/home/services-scroll"
 import Steps from "@/components/home/steps"
 import styles from "./home.module.css"
@@ -37,6 +38,7 @@ export default function HomeClient() {
       </div>
       <Automation onChoose={(text) => openBrief(NEED_AUTOMATION, text)} />
       <ServicesScroll ref={services} />
+      <Reviews />
       <Pricing onChoose={openBrief} />
       <Steps />
       <hr className={styles.rule} />
