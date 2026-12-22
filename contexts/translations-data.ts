@@ -168,6 +168,24 @@ const it: Record<string, string> = {
   "scene.flow.2": "Risposta pronta",
   "scene.flow.2.note": "Fattura allegata",
 
+  // Client reviews: real quotes, word for word. English ones are translations and say so.
+  "reviews.eyebrow": "Recensioni",
+  "reviews.title": "Cosa dicono",
+  "reviews.titleDim": "i clienti.",
+  "reviews.visit": "Visita il sito",
+  "reviews.carousel": "carosello",
+  "reviews.prev": "Recensione precedente",
+  "reviews.next": "Recensione successiva",
+  "review.king.quote": "Molto disponibile.",
+  "review.king.name": "Pizzeria King",
+  "review.king.what": "Sito per una pizzeria",
+  "review.emerson.quote": "Molto soddisfatto.",
+  "review.emerson.name": "Emerson Telefonia",
+  "review.emerson.what": "Sito per un negozio di telefonia",
+  "review.edilbeti.quote": "Ha aiutato molto la visibilità della mia attività.",
+  "review.edilbeti.name": "EdilBeti",
+  "review.edilbeti.what": "Sito per un'impresa di finiture edili",
+
   // Prices. Ranges and delivery times come from the guide "Quanto costa un sito web".
   "price.title": "Quanto costa.",
   "price.titleDim": "Prezzo fisso, deciso prima.",
@@ -613,6 +631,24 @@ const en: Record<string, string> = {
   "scene.flow.1.note": "Topic: accounting",
   "scene.flow.2": "Reply ready",
   "scene.flow.2.note": "Invoice attached",
+
+  // Client reviews
+  "reviews.eyebrow": "Reviews, translated from Italian",
+  "reviews.title": "What clients",
+  "reviews.titleDim": "say.",
+  "reviews.visit": "Visit site",
+  "reviews.carousel": "carousel",
+  "reviews.prev": "Previous review",
+  "reviews.next": "Next review",
+  "review.king.quote": "Very helpful.",
+  "review.king.name": "Pizzeria King",
+  "review.king.what": "Website for a pizzeria",
+  "review.emerson.quote": "Very satisfied.",
+  "review.emerson.name": "Emerson Telefonia",
+  "review.emerson.what": "Website for a phone shop",
+  "review.edilbeti.quote": "Helped the visibility of my business a lot.",
+  "review.edilbeti.name": "EdilBeti",
+  "review.edilbeti.what": "Website for a renovation company",
 
   // Prices
   "price.title": "What it costs.",
