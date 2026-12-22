@@ -40,7 +40,10 @@ export default function Pricing({ onChoose }: { onChoose?: (need: string) => voi
         {SERVICES.map((s, i) => (
           <article key={s.id}>
             <h3>{t(`price.${s.id}.name`)}</h3>
-            <p className={styles.cost}>{t(`price.${s.id}.cost`)}</p>
+            <p className={styles.cost}>
+              {t(`price.${s.id}.cost`)}
+              {s.id !== "automation" && <small> {t("price.vat")}</small>}
+            </p>
             <p className={styles.time}>{t(`price.${s.id}.time`)}</p>
             <p className={styles.who}>{t(`price.${s.id}.who`)}</p>
             <ul>

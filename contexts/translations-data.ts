@@ -35,7 +35,7 @@ const it: Record<string, string> = {
   "service.websites.bullet.0": "Design e sviluppo da zero",
   "service.websites.bullet.1": "Fondamentali SEO e analytics",
   "service.websites.bullet.2": "Modifica dei contenuti sotto il tuo controllo",
-  "service.websites.from": "da 1.200 €",
+  "service.websites.from": "da 1.200 € + IVA",
   "service.ecommerce.title": "E-commerce",
   "service.ecommerce.short": "Negozi costruiti attorno al checkout, non alla demo di un tema.",
   "service.ecommerce.description":
@@ -43,7 +43,7 @@ const it: Record<string, string> = {
   "service.ecommerce.bullet.0": "Configurazione pagamenti, spedizioni e tasse",
   "service.ecommerce.bullet.1": "Struttura prodotti e inventario",
   "service.ecommerce.bullet.2": "Migrazione da un negozio esistente",
-  "service.ecommerce.from": "da 2.500 €",
+  "service.ecommerce.from": "da 2.500 € + IVA",
   "service.apps.title": "App web e mobile",
   "service.apps.short": "Un MVP da provare, o lo strumento interno che continui a rifare.",
   "service.apps.description":
@@ -51,7 +51,7 @@ const it: Record<string, string> = {
   "service.apps.bullet.0": "React, Next.js, React Native",
   "service.apps.bullet.1": "Autenticazione, database e API",
   "service.apps.bullet.2": "Build Android e iOS",
-  "service.apps.from": "da 3.500 €",
+  "service.apps.from": "da 3.500 € + IVA",
   "service.automation.title": "Automazione AI",
   "service.automation.short": "Flussi che tolgono al team il lavoro ripetitivo.",
   "service.automation.description":
@@ -172,8 +172,9 @@ const it: Record<string, string> = {
   "price.title": "Quanto costa.",
   "price.titleDim": "Prezzo fisso, deciso prima.",
   "price.lead":
-    "Queste sono le fasce con cui lavoro. Dopo il tuo brief ricevi una cifra precisa, che non cambia per il lavoro concordato.",
+    "Queste sono le fasce con cui lavoro, IVA esclusa. Dopo il tuo brief ricevi una cifra precisa, che non cambia per il lavoro concordato.",
   "price.ask": "Chiedi un preventivo",
+  "price.vat": "+ IVA",
   "price.websites.name": "Sito web",
   "price.websites.cost": "1.200 – 2.500 €",
   "price.websites.time": "Pronto in 2–4 settimane",
@@ -480,7 +481,7 @@ const en: Record<string, string> = {
   "service.websites.bullet.0": "Design and build from scratch",
   "service.websites.bullet.1": "SEO fundamentals and analytics",
   "service.websites.bullet.2": "Content editing you control",
-  "service.websites.from": "from €1,200",
+  "service.websites.from": "from €1,200 + VAT",
   "service.ecommerce.title": "E-commerce",
   "service.ecommerce.short": "Stores built around the checkout, not a theme demo.",
   "service.ecommerce.description":
@@ -488,7 +489,7 @@ const en: Record<string, string> = {
   "service.ecommerce.bullet.0": "Payments, shipping and tax setup",
   "service.ecommerce.bullet.1": "Product and inventory structure",
   "service.ecommerce.bullet.2": "Migration from an existing store",
-  "service.ecommerce.from": "from €2,500",
+  "service.ecommerce.from": "from €2,500 + VAT",
   "service.apps.title": "Web & mobile apps",
   "service.apps.short": "An MVP users can try, or the internal tool you keep rebuilding.",
   "service.apps.description":
@@ -496,7 +497,7 @@ const en: Record<string, string> = {
   "service.apps.bullet.0": "React, Next.js, React Native",
   "service.apps.bullet.1": "Auth, database and API work",
   "service.apps.bullet.2": "Android and iOS builds",
-  "service.apps.from": "from €3,500",
+  "service.apps.from": "from €3,500 + VAT",
   "service.automation.title": "AI automation",
   "service.automation.short": "Workflows that take the repetitive work off your team.",
   "service.automation.description":
@@ -617,8 +618,9 @@ const en: Record<string, string> = {
   "price.title": "What it costs.",
   "price.titleDim": "Fixed price, agreed first.",
   "price.lead":
-    "These are the ranges I work with. After your brief you get one exact figure, and it doesn't change for the work we agreed.",
+    "These are the ranges I work with, VAT excluded. After your brief you get one exact figure, and it doesn't change for the work we agreed.",
   "price.ask": "Ask for a quote",
+  "price.vat": "+ VAT",
   "price.websites.name": "Website",
   "price.websites.cost": "€1,200 – 2,500",
   "price.websites.time": "Ready in 2–4 weeks",

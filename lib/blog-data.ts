@@ -340,7 +340,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     costs: {
       title: "Ordini di grandezza",
-      intro: "Per un'applicazione gestionale su misura, senza licenze per utente:",
+      intro: "Per un'applicazione gestionale su misura, senza licenze per utente (sviluppo IVA esclusa):",
       rows: [
         { label: "Modulo singolo (es. ordini o rapportini)", range: "3.500 – 6.000 €", note: "3-5 settimane" },
         { label: "Gestionale con 3-4 moduli", range: "6.000 – 12.000 €", note: "Rilascio progressivo" },
@@ -774,7 +774,7 @@ export const BLOG_POSTS: BlogPost[] = [
     solution: {
       title: "Le fasce, e cosa c'è dentro",
       intro:
-        "Sono le fasce con cui lavoro io, per progetti a prezzo fisso concordato prima di iniziare. Servono come riferimento per leggere anche preventivi altrui.",
+        "Sono le fasce con cui lavoro io, IVA esclusa, per progetti a prezzo fisso concordato prima di iniziare. Servono come riferimento per leggere anche preventivi altrui.",
       steps: [
         {
           title: "Sito vetrina per PMI e professionisti — 1.200 € / 2.500 €",
