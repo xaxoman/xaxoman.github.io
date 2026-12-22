@@ -4,19 +4,12 @@ import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { AppWindow, CornerDownRight, ShoppingBag, TabletSmartphone } from "lucide-react"
+import { CornerDownRight } from "lucide-react"
 import { t } from "@/contexts/language-context"
 import { useReducedMotion } from "@/hooks/use-media-query"
 import { SERVICES } from "@/lib/services"
-import Spark from "@/components/spark"
+import { SERVICE_ICONS } from "@/components/service-icons"
 import styles from "./hero.module.css"
-
-const ICONS = [
-  { color: "var(--blue)", icon: <AppWindow size={23} strokeWidth={1.8} /> },
-  { color: "var(--orange)", icon: <ShoppingBag size={23} strokeWidth={1.8} /> },
-  { color: "var(--green)", icon: <TabletSmartphone size={23} strokeWidth={1.8} /> },
-  { color: "#ffffff", icon: <Spark className={styles.star} /> },
-]
 
 export default function Hero({ onPickService }: { onPickService: (index: number) => void }) {
   const [word, setWord] = useState(0)
@@ -86,8 +79,8 @@ export default function Hero({ onPickService }: { onPickService: (index: number)
                   onPickService(i)
                 }}
               >
-                <span className={styles.icon} style={{ "--c": ICONS[i].color } as React.CSSProperties} data-dark={i === 3}>
-                  {ICONS[i].icon}
+                <span className={styles.icon} style={{ "--c": SERVICE_ICONS[i].color } as React.CSSProperties} data-dark={i === 3}>
+                  {SERVICE_ICONS[i].icon}
                 </span>
                 <h2>{t(`service.${s.id}.title`)}</h2>
                 <p>{t(`service.${s.id}.short`)}</p>
